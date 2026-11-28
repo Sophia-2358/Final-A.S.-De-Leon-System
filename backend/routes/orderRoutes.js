@@ -28,6 +28,13 @@ router.post('/:id/payment',              recordPayment);
 router.post('/:id/labor',                setLabor);
 // Route: set the canvassed price on a measurement item
 router.put('/:id/items/:item_id/price',  setItemPrice);
+// Route: add a measurement item to an order
+router.post('/:id/items',                addItem);
+// Route: edit an existing measurement item
+router.put('/:id/items/:item_id',        editItem);
+// Route: delete a measurement item from an order
+router.delete('/:id/items/:item_id',     deleteItem);
+
 
 
 
