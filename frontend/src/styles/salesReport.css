@@ -1,0 +1,17 @@
+/* ── Page layout ─────────────────────────────────────────────
+ Base layout for the sales report page           */
+.sr-page { flex: 1; min-width: 0; display: grid; gap: 15px; align-content: start; padding: 30px; }
+.sr-page .sr-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }
+.sr-page .sr-header h1 { margin: 0; font-size: 2rem; font-weight: bold; color: #17202d; }
+.sr-page .sr-header p  { margin: 4px 0 0; font-weight: 300; color: #5b6577; }
+
+/* ── Report filter form ──────────────────────────────────────
+ Date range and product filter form              */
+.sr-page .sr-form-card { padding: 20px; border-radius: 10px; border: 1px solid #dde2ec; box-shadow: 2px 2px 8px rgba(8,8,8,.15); background: #fff; }
+.sr-page .sr-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 15px; }
+.sr-page .sr-field { display: flex; flex-direction: column; min-width: 160px; }
+.sr-page .sr-field.grow { flex: 1; min-width: 200px; }
+.sr-page .sr-field label { font-weight: bold; margin-bottom: 5px; color: #17202d; }
+.sr-page .sr-field input, .sr-page .sr-field select { padding: 8px 10px; border-radius: 5px; border: 1px solid #dde2ec; color: #17202d; background: #fff; }
+.sr-page .sr-submit { padding: 10px 35px; font-size: 1rem; font-weight: bold; border-radius: 10px; border: none; color: #fff; background: #2830c0; box-shadow: 2px 2px 8px rgba(8,8,8,.25); cursor: pointer; }
+.sr-page .sr-submit:hover { background: #1f26a0; }
