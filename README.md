@@ -60,6 +60,13 @@ npm install
 npm run dev
 ```
 
+**Terminal 3 - frontend:**
+```powershell
+copy "C:\Users\user_folder\Documents\folder_name\backend\.env" "C:\Users\folder\Documents\folder_ng_nag-clone\backend\.env"
+or 
+Copy-Item .\backend\.env.example .\backend\.env
+```
+
 Open **http://localhost:#####** in your browser.
 
 ## Project Structure
