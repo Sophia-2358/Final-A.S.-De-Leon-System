@@ -75,6 +75,22 @@ export default function TsOrderDetails({
                     )
                 })}
             </div>
+
+            {/* Payment history: list of individual payments with date and amount */}
+            {order.payments && order.payments.length > 0 && (
+                <div className="ts-pay-history">
+                    <p className="ts-pay-history-title">Payment history</p>
+                    {order.payments.map((p, i) => (
+                        <div key={i} className="ts-pay-history-row">
+                            <span>{new Date(p.recorded_at).toLocaleDateString('en-PH', {
+                                year: 'numeric', month: 'short', day: 'numeric'
+                            })}</span>
+                            <span>{peso(p.amount)}</span>
+                        </div>
+                    ))}
+                </div>
+            )}
+
             {/* Installation date input for ready and completed orders */}
             {canSetInstall && (
                 <div className="ts-labor-box">
@@ -97,6 +113,22 @@ export default function TsOrderDetails({
                     </div>
                 </div>
             )}
+
+            {/* Payment amount form for recording a new payment */}
+            {showPayForm && (
+                <form className="ts-pay-form" onSubmit={onRecordPayment}>
+                    <label htmlFor="paymentAmount">Amount received (₱)</label>
+                    <input id="paymentAmount" type="number" min="0.01" step="0.01"
+                           value={payAmt} onChange={e => onPayAmtChange(e.target.value)}
+                           required autoFocus />
+                    <div className="ts-pay-btns">
+                        <button type="submit" className="btn-primary">Save payment</button>
+                        <button type="button" className="btn-outline"
+                                onClick={() => onShowPayForm(false)}>Cancel</button>
+                    </div>
+                </form>
+            )}
+            
             {/* WBS Confirmation and error message banner */}
             {msg.text && (
                 <div style={{

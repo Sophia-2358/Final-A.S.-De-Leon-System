@@ -57,7 +57,13 @@ export const nextStatus    = async (req, res) => {
     } catch (e) { return sendError(res, 'Update Status', e, 'Could not update status.'); }
 };
 
+//  Record a payment against an order and update payment status
+export const recordPayment = async (req, res) => {
+    try { await orderService.recordPayment(Number(req.params.id), req.body.amount); return res.status(201).json({ success: true, message: 'Payment recorded.' }); }
+    catch (e) { return sendError(res, 'Record Payment', e, 'Could not record payment.'); }
+};
 // Set the installation date for a ready or completed order
+
 export const setInstallDate = async (req, res) => {
     try {
         await orderService.setInstallDate(Number(req.params.id), req.body.install_date);

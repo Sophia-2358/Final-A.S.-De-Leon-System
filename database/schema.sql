@@ -83,6 +83,17 @@ CREATE TABLE `orders` (
   `created_at`        timestamp     NOT NULL DEFAULT current_timestamp(),
   `updated_at`        timestamp     NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Table structure for table `order_payments`
+--
+CREATE TABLE `order_payments` (
+  `id`          int(11)       NOT NULL,
+  `order_id`    int(11)       NOT NULL,
+  `amount`      decimal(12,2) NOT NULL,
+  `recorded_at` timestamp     NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- --------------------------------------------------------
 --
 -- Table structure for table `settings`
@@ -163,6 +174,12 @@ ALTER TABLE `orders`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `order_no` (`order_no`);
 
+--
+-- Indexes for table `order_payments`
+--
+ALTER TABLE `order_payments`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `order_id` (`order_id`);
 
 --
 -- Indexes for table `settings`
@@ -202,6 +219,12 @@ ALTER TABLE `orders`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `order_payments`
+--
+ALTER TABLE `order_payments`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
@@ -228,6 +251,12 @@ ALTER TABLE `project_errors`
 --
 ALTER TABLE `orders`
   ADD CONSTRAINT `fk_orders_customer` FOREIGN KEY (`customer_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `orders`
+-- 
+ALTER TABLE `order_payments`
+  ADD CONSTRAINT `fk_payments_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 

@@ -22,6 +22,9 @@ router.post('/:id/approve',              approveOrder);
 router.post('/:id/next-status',          nextStatus);
 // Route: set the installation date for a ready or completed order
 router.post('/:id/install-date',         setInstallDate);
+// Route: record a payment for an order
+router.post('/:id/payment',              recordPayment);
+
 
 
 export default router;
