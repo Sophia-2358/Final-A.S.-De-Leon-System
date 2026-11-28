@@ -11,6 +11,7 @@ import payrollRoutes         from './routes/payrollRoutes.js';
 import attendanceScanRoutes  from './routes/attendanceScanRoutes.js';
 import payrollRecordRoutes   from './routes/payrollRecordRoutes.js';
 import orderRoutes           from './routes/orderRoutes.js';
+import salesReportRoutes     from './routes/salesReportRoutes.js';
 
 const app = express();
 
@@ -41,6 +42,7 @@ app.use('/api/payroll',         payrollRoutes);
 app.use('/api/attendance-scan', attendanceScanRoutes);
 app.use('/api/payroll-records', payrollRecordRoutes);
 app.use('/api/orders',          orderRoutes);
+app.use('/api/sales-report',    salesReportRoutes);
 
 // ==========================================
 // DATABASE TEST
