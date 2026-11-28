@@ -58,6 +58,33 @@ CREATE TABLE `project_errors` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `orders`
+--
+CREATE TABLE `orders` (
+  `id`                int(11)       NOT NULL,
+  `order_no`          varchar(20)   NOT NULL,
+  `customer_id`       int(11)       DEFAULT NULL,
+  `customer_name`     varchar(150)  DEFAULT NULL,
+  `product_type`      enum('glass_aluminum','service') NOT NULL DEFAULT 'glass_aluminum',
+  `product`           varchar(100)  DEFAULT NULL,
+  `order_date`        date          DEFAULT NULL,
+  `contact_no`        varchar(30)   DEFAULT NULL,
+  `site_address`      varchar(255)  DEFAULT NULL,
+  `install_date`      date          DEFAULT NULL,
+  `message`           text          DEFAULT NULL,
+  `status`            enum('for_approval','approved','measuring','canvassing','for_payment_materials','fabrication','quality_check','ready','completed','declined') NOT NULL DEFAULT 'for_approval',
+  `decline_reason`    text          DEFAULT NULL,
+  `payment_status`    enum('unpaid','partial','paid') NOT NULL DEFAULT 'unpaid',
+  `total_amount`      decimal(12,2) NOT NULL DEFAULT 0.00,
+  `amount_paid`       decimal(12,2) NOT NULL DEFAULT 0.00,
+  `material_total`    decimal(12,2) NOT NULL DEFAULT 0.00,
+  `labor_amount`      decimal(12,2) NOT NULL DEFAULT 0.00,
+  `labor_percentage`  decimal(5,2)  DEFAULT NULL,
+  `created_at`        timestamp     NOT NULL DEFAULT current_timestamp(),
+  `updated_at`        timestamp     NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- --------------------------------------------------------
+--
 -- Table structure for table `settings`
 --
 
@@ -130,6 +157,14 @@ ALTER TABLE `project_errors`
   ADD KEY `user_id` (`user_id`);
 
 --
+-- Indexes for table `orders`
+--
+ALTER TABLE `orders`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `order_no` (`order_no`);
+
+
+--
 -- Indexes for table `settings`
 --
 ALTER TABLE `settings`
@@ -161,6 +196,12 @@ ALTER TABLE `project_errors`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `orders`
+--
+ALTER TABLE `orders`         
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
@@ -181,7 +222,15 @@ ALTER TABLE `attendance`
 --
 ALTER TABLE `project_errors`
   ADD CONSTRAINT `project_errors_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `orders`
+--
+ALTER TABLE `orders`
+  ADD CONSTRAINT `fk_orders_customer` FOREIGN KEY (`customer_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 COMMIT;
+
+
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
