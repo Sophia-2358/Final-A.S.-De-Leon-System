@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import OwnerLayout    from '../../components/OwnerLayout'
+import SrFilterForm   from '../../components/financial-report/SrFilterForm'
+import SrSummaryCards from '../../components/financial-report/SrSummaryCards'
 import '../../styles/salesReport.css'
 
 // Generic fetch helper for the sales report API
@@ -43,6 +45,16 @@ export default function SalesReport() {
         }
     }
 
+    // Write summary section: total sales, order count, average order value
+        doc.setFontSize(11)
+        doc.setFont('helvetica', 'bold')
+        doc.text('Summary', 14, 50)
+        doc.setFont('helvetica', 'normal')
+        doc.setFontSize(10)
+        doc.text(`Total Sales:         ${peso(result.summary.total_sales)}`, 14, 57)
+        doc.text(`Orders in Period:    ${result.summary.order_count}`, 14, 63)
+        doc.text(`Average Order Value: ${peso(result.summary.avg_order)}`, 14, 69)
+
      return (
         <OwnerLayout active="sales-reports">
             <div className="sr-page">
@@ -51,6 +63,8 @@ export default function SalesReport() {
                         <h1>Sales report</h1>
                         <p>Built from recorded customer orders</p>
                     </div>
+                    {/* Summary cards: total sales, order count, average order value */}
+                <SrSummaryCards summary={result?.summary ?? null} />
 
                     {/* Date range and product filter form */}
                 <SrFilterForm

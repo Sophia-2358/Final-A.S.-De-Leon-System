@@ -15,3 +15,11 @@
 .sr-page .sr-field input, .sr-page .sr-field select { padding: 8px 10px; border-radius: 5px; border: 1px solid #dde2ec; color: #17202d; background: #fff; }
 .sr-page .sr-submit { padding: 10px 35px; font-size: 1rem; font-weight: bold; border-radius: 10px; border: none; color: #fff; background: #2830c0; box-shadow: 2px 2px 8px rgba(8,8,8,.25); cursor: pointer; }
 .sr-page .sr-submit:hover { background: #1f26a0; }
+
+
+/* ── Summary cards ───────────────────────────────────────────
+Total sales, order count, average order value   */
+.sr-page .sr-summary { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
+.sr-page .sr-card { padding: 20px; border-radius: 10px; border: 1px solid #dde2ec; box-shadow: 2px 2px 8px rgba(8,8,8,.15); background: #fff; }
+.sr-page .sr-card-label { color: #5b6577; }
+.sr-page .sr-card-value { display: block; margin-top: 10px; font-size: 2rem; font-weight: bold; color: #17202d; }
