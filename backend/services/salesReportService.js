@@ -8,5 +8,20 @@ export const generateReport = async (date_from, date_to, product) => {
 
     // Retrieve completed orders within the specified date range and product filter
     const orders      = await orderModel.fetchForReport(date_from, date_to, product || null);
-    
+
+    // Aggregate total sales, order count, and average order value
+    const total_sales = orders.reduce((sum, o) => sum + Number(o.total_amount), 0);
+    const order_count = orders.length;
+    const avg_order   = order_count > 0 ? total_sales / order_count : 0;
     };
+
+    return {
+        // Return the computed summary metrics
+        summary: {
+            total_sales:  parseFloat(total_sales.toFixed(2)),
+            order_count,
+            avg_order:    parseFloat(avg_order.toFixed(2))
+        },
+
+    };
+
