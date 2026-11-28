@@ -85,6 +85,22 @@ CREATE TABLE `orders` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
+-- Table structure for table `order_items`
+--
+CREATE TABLE `order_items` (
+  `id`       int(11)                        NOT NULL,
+  `order_id` int(11)                        NOT NULL,
+  `product`  varchar(100)                   NOT NULL,
+  `width`    decimal(10,2)                  NOT NULL,
+  `height`   decimal(10,2)                  NOT NULL,
+  `unit`     enum('cm','inch','ft')         NOT NULL DEFAULT 'ft',
+  `quantity` int(11)                        NOT NULL DEFAULT 1,
+  `material` varchar(150)                   DEFAULT NULL,
+  `notes`    text                           DEFAULT NULL,
+  `price`    decimal(12,2)                  NOT NULL DEFAULT 0.00
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
 -- Table structure for table `order_payments`
 --
 CREATE TABLE `order_payments` (
@@ -175,6 +191,13 @@ ALTER TABLE `orders`
   ADD UNIQUE KEY `order_no` (`order_no`);
 
 --
+-- Indexes for table `order_items`
+--
+ALTER TABLE `order_items`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `order_id` (`order_id`);
+
+--
 -- Indexes for table `order_payments`
 --
 ALTER TABLE `order_payments`
@@ -219,6 +242,11 @@ ALTER TABLE `orders`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `order_items`
+--
+ALTER TABLE `order_items` 
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+--
 -- AUTO_INCREMENT for table `order_payments`
 --
 ALTER TABLE `order_payments`
@@ -251,6 +279,12 @@ ALTER TABLE `project_errors`
 --
 ALTER TABLE `orders`
   ADD CONSTRAINT `fk_orders_customer` FOREIGN KEY (`customer_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `order_items`
+--
+ALTER TABLE `order_items`
+  ADD CONSTRAINT `fk_items_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `orders`

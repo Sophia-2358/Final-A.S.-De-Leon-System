@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import OwnerLayout     from '../../components/OwnerLayout'
 import TsOrderList     from '../../components/TsOrderList'
+import TsMeasurements  from '../../components/TsMeasurements'
 import TsOrderDetails  from '../../components/TsOrderDetails'
+import TsItemDialog    from '../../components/transaction-status/TsItemDialog'
 import '../../styles/transactionStatus.css'
 
 //Generic fetch helper used for all order API calls
@@ -121,7 +123,59 @@ export default function TransactionStatus() {
         } catch (err) { setMsg({ text: err.message, ok: false }) }
     }
 
-    
+//  Open the item dialog pre-filled with defaults for adding a new item
+    function openAddItem() {
+        setItemForm(EMPTY_ITEM)
+        setEditingItem(null)
+        itemDialogRef.current?.showModal()
+    }
+
+// Open the item dialog pre-filled with an existing item's data for editing
+    function openEditItem(item) {
+        setItemForm({
+            product:  item.product,
+            width:    item.width,
+            height:   item.height,
+            unit:     item.unit,
+            quantity: item.quantity,
+            material: item.material || '',
+            notes:    item.notes    || ''
+        })
+        setEditingItem(item.id)
+        itemDialogRef.current?.showModal()
+    }
+
+// Update a single field in the item form state
+    function handleItemChange(field, value) {
+        setItemForm(prev => ({ ...prev, [field]: value }))
+    }
+
+// Submit the item dialog form to add or update a measurement item
+    async function handleSaveItem(e) {
+        e.preventDefault()
+        try {
+            if (editingItem) {
+                await api(`/api/orders/${selected.id}/items/${editingItem}`, { method: 'PUT', body: itemForm })
+            } else {
+                await api(`/api/orders/${selected.id}/items`, { method: 'POST', body: itemForm })
+            }
+            itemDialogRef.current?.close()
+            await selectOrder(selected.id)
+        } catch (err) { setMsg({ text: err.message, ok: false }) }
+    }
+
+// Delete the currently selected measurement item
+    async function handleDeleteItem() {
+        try {
+            await api(`/api/orders/${selected.id}/items/${editingItem}`, { method: 'DELETE' })
+            itemDialogRef.current?.close()
+            await selectOrder(selected.id)
+        } catch (err) { setMsg({ text: err.message, ok: false }) }
+    }
+
+    const canEditItems = selected && ['approved','measuring','canvassing'].includes(selected.status)
+    const canPrice     = selected && ['canvassing','for_payment_materials'].includes(selected.status)
+
 
     return (
     <OwnerLayout active="transaction-status">
@@ -153,6 +207,16 @@ export default function TransactionStatus() {
                             </dl>
                             {selected.message && <p className="ts-message">{selected.message}</p>}
 
+                            {/* Render the measurements table with add/edit/price controls */}
+                            <TsMeasurements
+                                items={selected.items}
+                                materialTotal={selected.material_total}
+                                canEdit={canEditItems}
+                                canPrice={canPrice}
+                                onAdd={openAddItem}
+                                onEdit={openEditItem}
+                                onPriceSave={handlePriceSave}
+                            />
                             {/* Render the progress stepper, payment summary, and action buttons */}
                             <TsOrderDetails
                                 order={selected}
@@ -175,6 +239,17 @@ export default function TransactionStatus() {
                     )}
                 </div>
             </div>
+            {/* Render the measurement item add/edit dialog */}
+            <TsItemDialog
+                ref={itemDialogRef}
+                form={itemForm}
+                editingId={editingItem}
+                readOnly={!canEditItems}
+                onChange={handleItemChange}
+                onSave={handleSaveItem}
+                onDelete={handleDeleteItem}
+                onCancel={() => itemDialogRef.current?.close()}
+              />
         </OwnerLayout>
     )
 }
