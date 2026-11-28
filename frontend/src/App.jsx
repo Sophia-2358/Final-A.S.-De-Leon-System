@@ -5,11 +5,15 @@ import Login     from './pages/Login'
 import Signup    from './pages/Signup'
 import VerifyOtp from './pages/VerifyOtp'
 
-import QrCode    from './pages/employee/QrCode'
+import QrCode     from './pages/employee/QrCode'
 import Attendance from './pages/employee/Attendance'
 import Deduction  from './pages/employee/Deduction'
 import SetPin     from './pages/employee/SetPin'
 import VerifyPin  from './pages/employee/VerifyPin'
+
+import ScanAttendance  from './pages/owner/ScanAttendance'
+import OwnerAttendance from './pages/owner/Attendance'
+import EmployeePayroll from './pages/owner/EmployeePayroll'
 
 export default function App() {
     return (
@@ -27,6 +31,11 @@ export default function App() {
                 <Route path="/employee/qr"         element={<QrCode />} />
                 <Route path="/employee/attendance" element={<Attendance />} />
                 <Route path="/employee/deduction"  element={<Deduction />} />
+
+                {/* Owner Portal */}
+                <Route path="/owner/scan-attendance"  element={<ScanAttendance />} />
+                <Route path="/owner/attendance"       element={<OwnerAttendance />} />
+                <Route path="/owner/employee-payroll" element={<EmployeePayroll />} />
 
                 {/* Fallback */}
                 <Route path="*" element={<Navigate to="/" replace />} />
