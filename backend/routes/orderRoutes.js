@@ -24,6 +24,10 @@ router.post('/:id/next-status',          nextStatus);
 router.post('/:id/install-date',         setInstallDate);
 // Route: record a payment for an order
 router.post('/:id/payment',              recordPayment);
+// Route: set the labor percentage and recompute order totals
+router.post('/:id/labor',                setLabor);
+// Route: set the canvassed price on a measurement item
+router.put('/:id/items/:item_id/price',  setItemPrice);
 
 
 
