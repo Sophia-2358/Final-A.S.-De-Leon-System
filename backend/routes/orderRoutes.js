@@ -12,6 +12,8 @@ const router = express.Router();
 router.get('/customers',                 getCustomers);
 // fetch all orders for the transaction list
 router.get('/',                          getAllOrders);
+// Route: fetch a single order's full details
+router.get('/:id',                       getOrderById);
 // Route: create a new order
 router.post('/',                         createOrder);
 
