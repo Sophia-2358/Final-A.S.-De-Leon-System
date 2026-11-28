@@ -14,6 +14,9 @@ const STEP_LABELS = {
     completed:             'Completed'
 }
 
+// Maximum number of active orders allowed at one time
+const CAPACITY_LIMIT = 10
+
 // Render the progress stepper, payment summary, labor input, and order action buttons
 export default function TsOrderDetails({
     order, msg, showPayForm, payAmt,
@@ -22,6 +25,33 @@ export default function TsOrderDetails({
     onPayAmtChange, onShowPayForm,
     onApprove, onNextStatus, onRecordPayment
 }) 
+
+{
+    // Compute capacity usage to guard against over-approving orders
+    const activeCount  = order.active_count ?? 0
+    const capPct       = Math.min(100, Math.round((activeCount / CAPACITY_LIMIT) * 100))
+    const capFull      = activeCount >= CAPACITY_LIMIT
+
+    const isForApproval = order.status === 'for_approval'
+    const isApproved    = !['for_approval','declined','completed'].includes(order.status)
+
+ return (
+        <div>
+            {/* WBS 1.1.3 - Display active order count and capacity bar */}
+            <div className={`ts-capacity${capFull ? ' full' : ''}`}>
+                <div className="ts-cap-row">
+                    <span>Active orders</span>
+                    <strong>{activeCount} of {CAPACITY_LIMIT}</strong>
+                </div>
+                <div className="ts-cap-bar-wrap">
+                    <div className="ts-cap-bar" style={{ width: `${capPct}%` }} />
+                </div>
+                <p className="ts-cap-note">
+                    {capFull
+                        ? 'Limit reached — cannot approve more orders'
+                        : `${CAPACITY_LIMIT - activeCount} slot${CAPACITY_LIMIT - activeCount !== 1 ? 's' : ''} left`}
+                </p>
+            </div>
 
 {/* Horizontal progress stepper showing the order's current stage */}
             <div className="ts-stepper">
@@ -45,3 +75,68 @@ export default function TsOrderDetails({
                     )
                 })}
             </div>
+            {/* Installation date input for ready and completed orders */}
+            {canSetInstall && (
+                <div className="ts-labor-box">
+                    <div className="ts-labor-header">
+                        <span>Installation date</span>
+                        {order.install_date && (
+                            <strong>{new Date(order.install_date).toLocaleDateString('en-PH', { year: 'numeric', month: 'short', day: 'numeric' })}</strong>
+                        )}
+                    </div>
+                    <div className="ts-labor-row">
+                        <input
+                            type="date"
+                            value={installDate}
+                            onChange={e => onInstallDateChange(e.target.value)}
+                            style={{ padding: '6px 8px', border: '1px solid #dde2ec', borderRadius: 5, fontSize: 13 }}
+                        />
+                        <button type="button" className="btn-outline btn-small" onClick={onInstallDateSave}>
+                            Set
+                        </button>
+                    </div>
+                </div>
+            )}
+            {/* WBS Confirmation and error message banner */}
+            {msg.text && (
+                <div style={{
+                    padding: '12px 16px',
+                    borderRadius: 8,
+                    marginBottom: 12,
+                    fontWeight: 600,
+                    fontSize: 14,
+                    background: msg.ok ? '#e3f5e8' : '#fce4e2',
+                    color:      msg.ok ? '#1d5e33' : '#8d1d18',
+                    border:     `1px solid ${msg.ok ? '#7cc596' : '#efa9a5'}`
+                }}>
+                    {msg.ok ? '✓ ' : '✕ '}{msg.text}
+                </div>
+            )}
+
+            {/* Approve, advance status, and record payment action buttons */}
+            <div className="ts-actions">
+                {isForApproval && (
+                    <>
+                        <button className="btn-primary" onClick={onApprove} disabled={capFull}>
+                            Approve order
+                        </button>
+                    </>
+                )}
+                {isApproved && (
+                    <>
+                        <button className="btn-primary" onClick={onNextStatus}
+                                disabled={order.status === 'completed'}>
+                            Update status
+                        </button>
+                        {canPay && (
+                            <button className="btn-outline" onClick={() => onShowPayForm(true)}>
+                                Record payment
+                            </button>
+                        )}
+                    </>
+                )}
+            </div>
+        </div>
+    )
+}
+

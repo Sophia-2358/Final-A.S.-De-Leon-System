@@ -16,5 +16,12 @@ router.get('/',                          getAllOrders);
 router.get('/:id',                       getOrderById);
 // Route: create a new order
 router.post('/',                         createOrder);
+// Route: approve an order
+router.post('/:id/approve',              approveOrder);
+// Route: advance an order to its next status step
+router.post('/:id/next-status',          nextStatus);
+// Route: set the installation date for a ready or completed order
+router.post('/:id/install-date',         setInstallDate);
+
 
 export default router;
