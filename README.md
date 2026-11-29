@@ -13,7 +13,7 @@ Glass and Aluminum Fabrication System for A.S. De Leon.
 ### 0. For git clone repo (not first time)
 ```
 cd C:\Users\user_folder_mo\Documents
-git clone <repo-url> name_ng_new_folder_mo_for_cloning
+git clone <repo-url> (name_ng_new_folder_mo_for_cloning) no previous na names ng folder yung  katapusan lang
 ```
 
 ### 1. Import the database
