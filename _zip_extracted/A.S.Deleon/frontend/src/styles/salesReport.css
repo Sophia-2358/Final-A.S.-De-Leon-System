@@ -1,0 +1,86 @@
+/* =============================================================
+   salesReport.css
+   Styles for the Sales Report page and all its components.
+
+   WBS Coverage:
+   - 1.2.1  Implement sales report generation and filtering
+   - 1.2.2  Implement sales summary computation
+   - 1.2.3  Implement sales by month analysis
+   - 1.2.4  Implement order list and report totals
+   - 1.2.5  Implement report printing and PDF export
+   ============================================================= */
+
+/* ── Page layout ─────────────────────────────────────────────
+   WBS 1.2.1 - Base layout for the sales report page           */
+.sr-page { flex: 1; min-width: 0; display: grid; gap: 15px; align-content: start; padding: 30px; }
+.sr-page .sr-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }
+.sr-page .sr-header h1 { margin: 0; font-size: 2rem; font-weight: bold; color: #17202d; }
+.sr-page .sr-header p  { margin: 4px 0 0; font-weight: 300; color: #5b6577; }
+
+/* ── Print and PDF export buttons ───────────────────────────
+   WBS 1.2.5 - Print and Download PDF action buttons           */
+.sr-page .sr-header-btns { display: flex; gap: 10px; }
+.sr-page .sr-header-btns button { padding: 10px 20px; border-radius: 5px; border: 1px solid #dde2ec; color: #17202d; background: #fff; cursor: pointer; }
+.sr-page .sr-header-btns button:hover { background: #f1f3fb; }
+
+/* ── Report filter form ──────────────────────────────────────
+   WBS 1.2.1 - Date range and product filter form              */
+.sr-page .sr-form-card { padding: 20px; border-radius: 10px; border: 1px solid #dde2ec; box-shadow: 2px 2px 8px rgba(8,8,8,.15); background: #fff; }
+.sr-page .sr-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 15px; }
+.sr-page .sr-field { display: flex; flex-direction: column; min-width: 160px; }
+.sr-page .sr-field.grow { flex: 1; min-width: 200px; }
+.sr-page .sr-field label { font-weight: bold; margin-bottom: 5px; color: #17202d; }
+.sr-page .sr-field input, .sr-page .sr-field select { padding: 8px 10px; border-radius: 5px; border: 1px solid #dde2ec; color: #17202d; background: #fff; }
+.sr-page .sr-submit { padding: 10px 35px; font-size: 1rem; font-weight: bold; border-radius: 10px; border: none; color: #fff; background: #2830c0; box-shadow: 2px 2px 8px rgba(8,8,8,.25); cursor: pointer; }
+.sr-page .sr-submit:hover { background: #1f26a0; }
+
+/* ── Summary cards ───────────────────────────────────────────
+   WBS 1.2.2 - Total sales, order count, average order value   */
+.sr-page .sr-summary { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
+.sr-page .sr-card { padding: 20px; border-radius: 10px; border: 1px solid #dde2ec; box-shadow: 2px 2px 8px rgba(8,8,8,.15); background: #fff; }
+.sr-page .sr-card-label { color: #5b6577; }
+.sr-page .sr-card-value { display: block; margin-top: 10px; font-size: 2rem; font-weight: bold; color: #17202d; }
+
+/* ── Detail section layout ───────────────────────────────────
+   WBS 1.2.3 / 1.2.4 - Side-by-side bar chart and orders table */
+.sr-page .sr-detail { display: grid; grid-template-columns: repeat(12,1fr); gap: 15px; align-items: start; }
+.sr-page .sr-detail-card { padding: 20px; border-radius: 10px; border: 1px solid #dde2ec; box-shadow: 2px 2px 8px rgba(8,8,8,.15); background: #fff; }
+.sr-page .sr-detail-card h2 { margin-bottom: 15px; font-size: 1.1rem; font-weight: bold; color: #17202d; }
+
+/* ── Sales by month bar chart ────────────────────────────────
+   WBS 1.2.3 - Bar chart with Y-axis, gridlines, and tooltip   */
+.sr-page .sr-chart-wrap { display: flex; gap: 8px; align-items: stretch; }
+.sr-page .sr-y-axis { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; min-width: 52px; padding-bottom: 24px; }
+.sr-page .sr-y-tick { font-size: 10px; color: #8692a8; white-space: nowrap; }
+.sr-page .sr-chart-area { flex: 1; display: flex; flex-direction: column; position: relative; min-height: 240px; }
+.sr-page .sr-gridlines { position: absolute; top: 0; left: 0; right: 0; bottom: 24px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.sr-page .sr-gridline { width: 100%; height: 1px; background: #edf0f7; }
+.sr-page .sr-bars { flex: 1; display: flex; align-items: flex-end; gap: 10px; padding-bottom: 24px; border-bottom: 2px solid #dde2ec; position: relative; z-index: 1; }
+.sr-page .sr-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 200px; cursor: pointer; position: relative; }
+.sr-page .sr-bar-inner { width: 100%; max-width: 48px; background: #2830c0; border-radius: 4px 4px 0 0; transition: background .15s; min-height: 4px; }
+.sr-page .sr-bar-col:hover .sr-bar-inner { background: #1a1f8a; }
+.sr-page .sr-bar-month { position: absolute; bottom: -22px; font-size: 10px; color: #5b6577; white-space: nowrap; text-align: center; }
+.sr-page .sr-tooltip { position: absolute; background: #17202d; color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 12px; display: flex; flex-direction: column; gap: 3px; z-index: 100; pointer-events: none; transform: translate(-50%, -100%); white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.sr-page .sr-tooltip strong { font-size: 13px; margin-bottom: 2px; }
+.sr-page .sr-chart-empty { padding: 40px 0; color: #5b6577; text-align: center; }
+
+/* ── Orders table and report totals ─────────────────────────
+   WBS 1.2.4 - Orders included in the report with total row    */
+.sr-page .sr-table-wrap { overflow-x: auto; }
+.sr-page .sr-table { width: 100%; border-collapse: collapse; }
+.sr-page .sr-table thead th { padding: 10px; font-weight: bold; text-align: left; color: #5b6577; border-bottom: 1px solid #dde2ec; }
+.sr-page .sr-table tbody td { padding: 10px; border-bottom: 1px solid #dde2ec; }
+.sr-page .sr-table tbody tr:hover { background: #f1f3fb; }
+.sr-page .sr-table tfoot td { padding: 10px; font-weight: bold; }
+.sr-page .sr-table .num { text-align: right; }
+.sr-page .sr-table td.sr-empty { text-align: center; color: #5b6577; }
+
+/* ── Responsive ──────────────────────────────────────────────  */
+@media (max-width: 1000px) { .sr-page .sr-detail-card { grid-column: span 12 !important; } }
+@media (min-width: 1001px) { .sr-page .sr-chart-card { grid-column: span 5; } .sr-page .sr-list-card { grid-column: span 7; } }
+@media (max-width: 600px)  { .sr-page .sr-summary { grid-template-columns: 1fr; } }
+@media (max-width: 900px)  { .sr-page { padding: 15px; } .sr-page .sr-header { flex-direction: column; } }
+
+/* ── Print layout ────────────────────────────────────────────
+   WBS 1.2.5 - Hide filter and buttons when printing           */
+@media print { .sr-page .sr-header-btns, .sr-page .sr-form-card { display: none; } .sr-page { padding: 0; } }

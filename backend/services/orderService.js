@@ -1,7 +1,37 @@
-import * as orderModel from '../../models/Order.js';
-import pool from '../../db.js';
+import * as orderModel from '../models/Order.js';
+import * as itemModel  from '../models/OrderItem.js';
+import pool from '../db.js';
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
+
+// ==========================================
+// VALIDATION HELPERS
+// ==========================================
+
+// Name: at least two words, each starting with a capital letter, letters/spaces/hyphens/periods only
+function validateName(name) {
+    if (!name || !name.trim()) return 'Please enter a customer name.';
+    const trimmed = name.trim();
+    // Must have at least two words (first name + last name)
+    const words = trimmed.split(/\s+/).filter(Boolean);
+    if (words.length < 2) return 'Please enter both first and last name.';
+    // Each word must start with a capital letter
+    for (const word of words) {
+        if (!/^[A-ZÁÉÍÓÚÑ]/.test(word)) return 'Each name must start with a capital letter.';
+        if (!/^[A-Za-záéíóúñÁÉÍÓÚÑ'\-\.]+$/.test(word)) return 'Name must contain letters only.';
+    }
+    return null;
+}
+
+// Contact: optional, but if provided must be exactly 11 digits starting with 09
+function validateContact(contact) {
+    if (!contact || !contact.trim()) return null; // optional
+    const val = contact.trim();
+    if (!/^\d+$/.test(val)) return 'Contact number must contain digits only.';
+    if (val.length !== 11)  return 'Contact number must be exactly 11 digits.';
+    if (!val.startsWith('09')) return 'Contact number must start with 09.';
+    return null;
+}
 // Ordered list of status steps used for progress tracking
 const ORDER_STEPS = [
     'for_approval','approved','measuring','canvassing',
@@ -19,9 +49,19 @@ export const fetchAllOrders = async () => await orderModel.fetchAll();
 export const createOrder = async (data) => {
     const { customer_name, product, order_date, contact_no, site_address, message } = data;
 
-    if (!customer_name || !customer_name.trim()) throw fail(400, 'Please enter a customer name.');
-    if (!product)                                throw fail(400, 'Please select a product.');
-    if (!order_date)                             throw fail(400, 'Please enter the order date.');
+    // Validate name: at least two words, each starting with a capital letter
+    const nameErr = validateName(customer_name);
+    if (nameErr) throw fail(400, nameErr);
+
+    // Validate product selection
+    if (!product) throw fail(400, 'Please select a product.');
+
+    // Validate order date
+    if (!order_date) throw fail(400, 'Please enter the order date.');
+
+    // Validate contact number if provided
+    const contactErr = validateContact(contact_no);
+    if (contactErr) throw fail(400, contactErr);
 
     const [rows] = await pool.query(`SELECT COUNT(*) AS cnt FROM orders`);
     const orderNo = `ORD-${String(Number(rows[0].cnt) + 1).padStart(4, '0')}`;
