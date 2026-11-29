@@ -13,7 +13,7 @@ export const generateReport = async (date_from, date_to, product) => {
     const total_sales = orders.reduce((sum, o) => sum + Number(o.total_amount), 0);
     const order_count = orders.length;
     const avg_order   = order_count > 0 ? total_sales / order_count : 0;
-    };
+    
 
      //Accumulate totals and counts per calendar month
     const byMonth = {};
@@ -32,6 +32,16 @@ export const generateReport = async (date_from, date_to, product) => {
         },
         //Return months sorted chronologically for the bar chart
         monthly: Object.values(byMonth).sort((a, b) => a.month.localeCompare(b.month)),
+        // WBS 1.2.4 - Return the flattened order list for the report table
+        orders: orders.map(o => ({
+            id:            o.id,
+            order_no:      o.order_no,
+            customer_name: o.customer_name,
+            product:       o.product,
+            total_amount:  Number(o.total_amount),
+            created_at:    o.created_at
+        }))
     };
+};
 
 
