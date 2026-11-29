@@ -5,7 +5,7 @@ Glass and Aluminum Fabrication System for A.S. De Leon.
 ## Requirements
 
 - Node.js 18+
-- MySQL 8 / MariaDB 10.4+
+- MySQL 8 
 - A Gmail account with an **App Password** (required for Sign up OTP)
 
 ## Setup
