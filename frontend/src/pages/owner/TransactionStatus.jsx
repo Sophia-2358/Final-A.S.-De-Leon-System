@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import OwnerLayout     from '../../components/OwnerLayout'
-import TsOrderList     from '../../components/TsOrderList'
-import TsMeasurements  from '../../components/TsMeasurements'
-import TsOrderDetails  from '../../components/TsOrderDetails'
+import TsOrderList     from '../../components/transaction-status/TsOrderList'
+import TsMeasurements  from '../../components/transaction-status/TsMeasurements'
+import TsOrderDetails  from '../../components/transaction-status/TsOrderDetails'
 import TsItemDialog    from '../../components/transaction-status/TsItemDialog'
 import '../../styles/transactionStatus.css'
 

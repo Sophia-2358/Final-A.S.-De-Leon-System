@@ -4,7 +4,7 @@ import {
     approveOrder, nextStatus,
     recordPayment, setLabor, setInstallDate,
     addItem, editItem, setItemPrice, deleteItem
-} from '../../controllers/orderController.js';
+} from '../controllers/orderController.js';
 
 const router = express.Router();
 

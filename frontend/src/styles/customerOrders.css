@@ -1,0 +1,159 @@
+/* =============================================
+   Customer Orders page
+   ============================================= */
+
+.co-page {
+    padding: 32px 36px;
+    max-width: 760px;
+}
+
+.co-header {
+    margin-bottom: 24px;
+}
+
+.co-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a2340;
+    margin: 0 0 4px;
+}
+
+.co-header p {
+    font-size: 14px;
+    color: #6b7a99;
+    margin: 0;
+}
+
+/* ---- Card ---- */
+.co-card {
+    background: #fff;
+    border: 1px solid #e3e8f0;
+    border-radius: 12px;
+    padding: 28px 32px;
+}
+
+.co-card h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a2340;
+    margin: 0 0 22px;
+}
+
+/* ---- Form layout ---- */
+.co-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.co-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.co-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2d3a52;
+}
+
+.co-required {
+    color: #c0392b;
+}
+
+.co-field input,
+.co-field select {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #dde2ec;
+    border-radius: 7px;
+    font-size: 14px;
+    color: #1a2340;
+    background: #fff;
+    transition: border-color 0.15s;
+    outline: none;
+}
+
+.co-field input:focus,
+.co-field select:focus {
+    border-color: #2530c0;
+    box-shadow: 0 0 0 3px rgba(37, 48, 192, 0.08);
+}
+
+/* ---- Textarea — original rows × 1.6 ≈ rows 5 ---- */
+.co-field textarea,
+.co-field .co-textarea-lg {
+    padding: 10px 12px;
+    border: 1px solid #dde2ec;
+    border-radius: 7px;
+    font-size: 14px;
+    color: #1a2340;
+    background: #fff;
+    resize: vertical;
+    min-height: 125px;   /* original ~78px × 1.6 */
+    font-family: inherit;
+    transition: border-color 0.15s;
+    outline: none;
+}
+
+.co-field textarea:focus,
+.co-field .co-textarea-lg:focus {
+    border-color: #2530c0;
+    box-shadow: 0 0 0 3px rgba(37, 48, 192, 0.08);
+}
+
+/* ---- Hint text below fields ---- */
+.co-hint {
+    font-size: 12px;
+    color: #8a94ab;
+    line-height: 1.4;
+}
+
+/* ---- Feedback message ---- */
+.co-msg {
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.co-msg.ok {
+    background: #e3f5e8;
+    color: #1d5e33;
+    border: 1px solid #7cc596;
+}
+
+.co-msg.error {
+    background: #fce4e2;
+    color: #8d1d18;
+    border: 1px solid #efa9a5;
+}
+
+/* ---- Submit button ---- */
+.co-btn {
+    height: 42px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background 0.15s, opacity 0.15s;
+}
+
+.co-btn-primary {
+    background: #2530c0;
+    color: #fff;
+    align-self: flex-start;
+    padding: 0 28px;
+}
+
+.co-btn-primary:hover:not(:disabled) {
+    background: #1b249a;
+}
+
+.co-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

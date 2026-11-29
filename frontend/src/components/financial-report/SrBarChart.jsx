@@ -1,11 +1,13 @@
+// WBS 1.2.3 - Implement sales by month analysis
+
 import { useState } from 'react'
 
-// Format a number as Philippine Peso currency for tooltip display
+// WBS 1.2.3 - Format a number as Philippine Peso currency for tooltip display
 function peso(n) {
     return '₱' + Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
 
-// Format large peso values as abbreviated labels for the Y-axis
+// WBS 1.2.3 - Format large peso values as abbreviated labels for the Y-axis
 function shortPeso(n) {
     if (n >= 1000000) return '₱' + (n / 1000000).toFixed(1) + 'M'
     if (n >= 1000)    return '₱' + (n / 1000).toFixed(1)    + 'K'
@@ -15,22 +17,22 @@ function shortPeso(n) {
 const CHART_HEIGHT = 200
 const Y_STEPS      = 5
 
-// Render a bar chart of monthly sales totals with Y-axis, gridlines, and hover tooltips
+// WBS 1.2.3 - Render a bar chart of monthly sales totals with Y-axis, gridlines, and hover tooltips
 export default function SrBarChart({ monthly }) {
     const [tooltip, setTooltip] = useState(null) // { data, x, y }
 
     const isEmpty  = !monthly || monthly.length === 0
 
-    // Determine the chart's Y-axis maximum from the highest monthly total
+    // WBS 1.2.3 - Determine the chart's Y-axis maximum from the highest monthly total
     const maxValue = isEmpty ? 1 : Math.max(...monthly.map(m => m.total), 1)
 
-    // Round the max value up to a clean magnitude for Y-axis ticks
+    // WBS 1.2.3 - Round the max value up to a clean magnitude for Y-axis ticks
     const niceMax = (() => {
         const magnitude = Math.pow(10, Math.floor(Math.log10(maxValue)))
         return Math.ceil(maxValue / magnitude) * magnitude
     })()
 
-    // Generate evenly spaced Y-axis tick values from niceMax down to 0
+    // WBS 1.2.3 - Generate evenly spaced Y-axis tick values from niceMax down to 0
     const yTicks = Array.from({ length: Y_STEPS + 1 }, (_, i) =>
         Math.round((niceMax / Y_STEPS) * (Y_STEPS - i))
     )
@@ -43,14 +45,14 @@ export default function SrBarChart({ monthly }) {
                 <p className="sr-chart-empty">No data yet. Generate a report above.</p>
             ) : (
                 <div className="sr-chart-wrap">
-                    {/* Y-axis labels */}
+                    {/* WBS 1.2.3 - Y-axis labels */}
                     <div className="sr-y-axis">
                         {yTicks.map(tick => (
                             <span key={tick} className="sr-y-tick">{shortPeso(tick)}</span>
                         ))}
                     </div>
 
-                    {/*Chart area with horizontal gridlines and monthly bars */}
+                    {/* WBS 1.2.3 - Chart area with horizontal gridlines and monthly bars */}
                     <div className="sr-chart-area">
                         <div className="sr-gridlines">
                             {yTicks.map(tick => (
@@ -60,7 +62,7 @@ export default function SrBarChart({ monthly }) {
 
                         <div className="sr-bars">
                             {monthly.map(m => {
-                                //Compute bar height proportional to this month's total
+                                // WBS 1.2.3 - Compute bar height proportional to this month's total
                                 const barH = Math.max(4, Math.round((m.total / niceMax) * CHART_HEIGHT))
                                 return (
                                     <div key={m.month} className="sr-bar-col"
@@ -85,7 +87,7 @@ export default function SrBarChart({ monthly }) {
                             })}
                         </div>
 
-                        {/*Hover tooltip showing month, total, order count, and average */}
+                        {/* WBS 1.2.3 - Hover tooltip showing month, total, order count, and average */}
                         {tooltip && (
                             <div className="sr-tooltip" style={{ left: tooltip.x, top: tooltip.y }}>
                                 <strong>

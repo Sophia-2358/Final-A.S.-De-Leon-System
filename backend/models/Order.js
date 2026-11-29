@@ -1,4 +1,4 @@
-import pool from '../../db.js';
+import pool from '../db.js';
 
 // Query all orders with customer info for the transaction list
 export const fetchAll = async () => {
@@ -10,7 +10,7 @@ export const fetchAll = async () => {
             COALESCE(o.customer_name, u.full_name) AS customer_name
          FROM orders o
          LEFT JOIN users u ON u.id = o.customer_id
-         ORDER BY o.created_at DESC`
+         ORDER BY o.created_at ASC, o.id ASC`
     );
     return rows;
 };
@@ -131,7 +131,8 @@ export const recalcTotals = async (id) => {
 };
 
 // Set labor percentage and recompute amounts
-export const setLaborPercentage = async (id, percentage) => {    const [rows] = await pool.query(
+export const setLaborPercentage = async (id, percentage) => {
+    const [rows] = await pool.query(
         `SELECT material_total FROM orders WHERE id = ?`, [id]
     );
     const materialTotal = Number(rows[0]?.material_total ?? 0);

@@ -1,6 +1,8 @@
+// WBS 1.1.6 - Implement product measurement details
+
 import { forwardRef } from 'react'
 
-// Modal dialog for adding, editing, or viewing a single measurement item
+// WBS 1.1.6 - Modal dialog for adding, editing, or viewing a single measurement item
 const TsItemDialog = forwardRef(function TsItemDialog(
     { form, editingId, readOnly, onChange, onSave, onCancel }, ref
 ) {
@@ -16,7 +18,7 @@ const TsItemDialog = forwardRef(function TsItemDialog(
                         : 'Record the measurements. Prices will be entered after canvassing.'}
                 </p>
 
-                {/* Product name (read-only, inherited from the order) and quantity fields */}
+                {/* WBS 1.1.6 - Product name (read-only, inherited from the order) and quantity fields */}
                 <div className="ts-dgrid2">
                     <div className="ts-dfield">
                         <label htmlFor="itemProduct">Product</label>
@@ -32,7 +34,7 @@ const TsItemDialog = forwardRef(function TsItemDialog(
                     </div>
                 </div>
 
-                {/* Width, height, and unit fields for the measurement dimensions */}
+                {/* WBS 1.1.6 - Width, height, and unit fields for the measurement dimensions */}
                 <div className="ts-dgrid4">
                     <div className="ts-dfield">
                         <label htmlFor="itemW">Width</label>
@@ -61,7 +63,7 @@ const TsItemDialog = forwardRef(function TsItemDialog(
                     </div>
                 </div>
 
-                {/* Material specification for the item */}
+                {/* WBS 1.1.6 - Material specification for the item */}
                 <div className="ts-dfield">
                     <label htmlFor="itemMat">Material</label>
                     <input id="itemMat" type="text"
@@ -71,7 +73,7 @@ const TsItemDialog = forwardRef(function TsItemDialog(
                            {...ro} />
                 </div>
 
-                {/* Optional notes for special customer requests */}
+                {/* WBS 1.1.6 - Optional notes for special customer requests */}
                 <div className="ts-dfield">
                     <label htmlFor="itemNotes">Notes</label>
                     <textarea id="itemNotes" rows={3}

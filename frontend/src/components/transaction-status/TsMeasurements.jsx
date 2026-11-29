@@ -1,8 +1,12 @@
+// WBS 1.1.6 - Implement product measurement details
+// WBS 1.1.5 - Format a number as Philippine Peso currency
 function peso(n) {
-return '₱' + Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    return '₱' + Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
+// WBS 1.1.5 - Implement payment status and balance computation
 
-// Render the measurement items table with inline price entry and edit controls
+
+// WBS 1.1.6 - Render the measurement items table with inline price entry and edit controls
 export default function TsMeasurements({
     items, materialTotal, canEdit, canPrice,
     onAdd, onEdit, onPriceChange, onPriceSave
@@ -11,7 +15,7 @@ export default function TsMeasurements({
         <section>
             <div className="ts-meas-header">
                 <h3>Measurements</h3>
-                {/* Show the add item button only when editing is allowed and no items exist */}
+                {/* WBS 1.1.6 - Show the add item button only when editing is allowed and no items exist */}
                 {canEdit && items.length === 0 && (
                     <button type="button" className="btn-outline btn-small" onClick={onAdd}>
                         Add item
@@ -45,7 +49,7 @@ export default function TsMeasurements({
                                 <td>{item.quantity}</td>
                                 <td>{item.material || '—'}</td>
                                 <td className="num">
-                                    {/* Inline price input for the canvassing stage */}
+                                    {/* WBS 1.1.5 - Inline price input for the canvassing stage */}
                                     {canPrice ? (
                                         <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
                                             <input
@@ -63,7 +67,7 @@ export default function TsMeasurements({
                                     )}
                                 </td>
                                 <td>
-                                    {/* Open the item dialog to view or edit this item */}
+                                    {/* WBS 1.1.6 - Open the item dialog to view or edit this item */}
                                     <button className="ts-link-btn" onClick={() => onEdit(item)}>
                                         View / Edit
                                     </button>
@@ -74,7 +78,7 @@ export default function TsMeasurements({
                 </table>
             </div>
 
-            {/*Display the computed material total below the items table */}
+            {/* WBS 1.1.5 - Display the computed material total below the items table */}
             <div className="ts-meas-total">
                 <span>Material total</span>
                 <strong>{peso(materialTotal)}</strong>

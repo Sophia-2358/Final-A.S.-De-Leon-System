@@ -1,4 +1,6 @@
-// Format a number as Philippine Peso currency
+// WBS 1.2.4 - Implement order list and report totals
+
+// WBS 1.2.4 - Format a number as Philippine Peso currency
 function peso(n) {
     return '₱' + Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
@@ -7,7 +9,7 @@ function productLabel(type) {
     return type === 'glass_aluminum' ? 'Glass & Aluminum' : 'Service'
 }
 
-// Render the orders table with a totals row in the footer for the sales report
+// WBS 1.2.4 - Render the orders table with a totals row in the footer for the sales report
 export default function SrOrdersTable({ orders, totalSales }) {
     const isEmpty = !orders || orders.length === 0
     return (
@@ -24,7 +26,7 @@ export default function SrOrdersTable({ orders, totalSales }) {
                         </tr>
                     </thead>
                     <tbody>
-                        {/* Render each order row or an empty-state message */}
+                        {/* WBS 1.2.4 - Render each order row or an empty-state message */}
                         {isEmpty ? (
                             <tr><td colSpan={4} className="sr-empty">No orders to show.</td></tr>
                         ) : orders.map(o => (
@@ -36,7 +38,7 @@ export default function SrOrdersTable({ orders, totalSales }) {
                             </tr>
                         ))}
                     </tbody>
-                    {/* Footer row showing the grand total of all listed orders */}
+                    {/* WBS 1.2.4 - Footer row showing the grand total of all listed orders */}
                     <tfoot>
                         <tr>
                             <td colSpan={3}>Total</td>

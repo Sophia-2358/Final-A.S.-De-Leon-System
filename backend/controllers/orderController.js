@@ -1,4 +1,4 @@
-import * as orderService from '../../services/transaction-status/orderService.js';
+import * as orderService from '../services/orderService.js';
 
 const sendError = (res, label, error, fallback) => {
     console.error(`${label}:`, error);
@@ -15,7 +15,7 @@ export const getAllOrders  = async (req, res) => {
 // Retrieve all customers for use in order creation
 export const getCustomers  = async (req, res) => {
     try {
-        const { default: pool } = await import('../../../db.js');
+        const { default: pool } = await import('../db.js');
         const [rows] = await pool.query(
             `SELECT id, full_name, email FROM users WHERE role != 'owner' ORDER BY full_name ASC`
         );

@@ -1,3 +1,5 @@
+// WBS 1.1.1 - Implement transaction list and status display
+
 import { useState } from 'react'
 
 const STEP_LABELS = {
@@ -13,7 +15,7 @@ const STEP_LABELS = {
     declined:              'Declined'
 }
 
-// Map an order status value to its CSS class for the status badge
+// WBS 1.1.1 - Map an order status value to its CSS class for the status badge
 function statusClass(s) {
     if (['for_approval','approved'].includes(s))                        return 'ts-pending'
     if (['measuring','canvassing','for_payment_materials'].includes(s)) return 'ts-progress'
@@ -23,11 +25,11 @@ function statusClass(s) {
     return ''
 }
 
-// Render a searchable, selectable table of all orders with status and payment badges
+// WBS 1.1.1 - Render a searchable, selectable table of all orders with status and payment badges
 export default function TsOrderList({ orders, selectedId, onSelect }) {
     const [search, setSearch] = useState('')
 
-    // Filter the order list by customer name or order number
+    // WBS 1.1.1 - Filter the order list by customer name or order number
     const filtered = orders.filter(o =>
         o.customer_name?.toLowerCase().includes(search.toLowerCase()) ||
         o.order_no?.toLowerCase().includes(search.toLowerCase())

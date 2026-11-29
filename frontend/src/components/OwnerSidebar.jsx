@@ -2,6 +2,9 @@ import { Link, useNavigate } from 'react-router-dom'
 import logo from '../assets/logo.png'
 
 const MENU = [
+    { key: 'customer-orders',  label: 'Customer orders',  to: '/owner/customer-orders' },
+    { key: 'transaction-status', label: 'Transactions',   to: '/owner/transaction-status' },
+    { key: 'sales-reports',    label: 'Sales report',     to: '/owner/sales-reports' },
     { key: 'scan-attendance',  label: 'Scan attendance',  to: '/owner/scan-attendance' },
     { key: 'attendance',       label: 'Attendance',       to: '/owner/attendance' },
     { key: 'employee-payroll', label: 'Employee payroll', to: '/owner/employee-payroll' }

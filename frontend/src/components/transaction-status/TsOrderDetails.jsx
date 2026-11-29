@@ -1,11 +1,19 @@
+// WBS 1.1.2 - Implement transaction details and progress tracking
+// WBS 1.1.5 - Format a number as Philippine Peso currency
 function peso(n) {
     return '₱' + Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
+// WBS 1.1.3 - Implement order status update
+// WBS 1.1.4 - Implement payment recording
+// WBS 1.1.5 - Implement payment status and balance computation
 
+
+// WBS 1.1.2 - Ordered list of steps used to render the progress stepper
 const STEPS = [
     'for_approval','approved','measuring','canvassing',
     'for_payment_materials','fabrication','quality_check','ready','completed'
 ]
+// WBS 1.1.2 - Display labels for each step shown in the progress stepper
 const STEP_LABELS = {
     for_approval:          'For approval',
     approved:              'Approved',
@@ -18,10 +26,10 @@ const STEP_LABELS = {
     completed:             'Completed'
 }
 
-// Maximum number of active orders allowed at one time
+// WBS 1.1.3 - Maximum number of active orders allowed at one time
 const CAPACITY_LIMIT = 10
 
-// Render the progress stepper, payment summary, labor input, and order action buttons
+// WBS 1.1.2 - Render the progress stepper, payment summary, labor input, and order action buttons
 export default function TsOrderDetails({
     order, msg, showPayForm, payAmt,
     laborInput, onLaborChange, onLaborSave,
@@ -31,14 +39,15 @@ export default function TsOrderDetails({
 }) 
 
 {
-    // Compute capacity usage to guard against over-approving orders
+    // WBS 1.1.3 - Compute capacity usage to guard against over-approving orders
     const activeCount  = order.active_count ?? 0
     const capPct       = Math.min(100, Math.round((activeCount / CAPACITY_LIMIT) * 100))
     const capFull      = activeCount >= CAPACITY_LIMIT
 
     const isForApproval = order.status === 'for_approval'
     const isApproved    = !['for_approval','declined','completed'].includes(order.status)
-// WBS 1.1.5 - Derive payment figures and remaining balance from the order data
+
+    // WBS 1.1.5 - Derive payment figures and remaining balance from the order data
     const materialTotal = Number(order.material_total  ?? 0)
     const laborAmount   = Number(order.labor_amount    ?? 0)
     const totalAmount   = Number(order.total_amount    ?? 0)
@@ -50,7 +59,7 @@ export default function TsOrderDetails({
     const canPay        = ['for_payment_materials','fabrication','quality_check','ready'].includes(order.status)
     const canSetInstall = ['ready','completed'].includes(order.status)
 
- return (
+    return (
         <div>
             {/* WBS 1.1.3 - Display active order count and capacity bar */}
             <div className={`ts-capacity${capFull ? ' full' : ''}`}>
@@ -68,7 +77,7 @@ export default function TsOrderDetails({
                 </p>
             </div>
 
-{/* Horizontal progress stepper showing the order's current stage */}
+            {/* WBS 1.1.2 - Horizontal progress stepper showing the order's current stage */}
             <div className="ts-stepper">
                 {STEPS.map((step, i) => {
                     const idx     = STEPS.indexOf(order.status)
@@ -90,7 +99,8 @@ export default function TsOrderDetails({
                     )
                 })}
             </div>
-{/* Labor percentage input and computed labor amount display */}
+
+            {/* WBS 1.1.5 - Labor percentage input and computed labor amount display */}
             {showLabor && (
                 <div className="ts-labor-box">
                     <div className="ts-labor-header">
@@ -122,7 +132,7 @@ export default function TsOrderDetails({
                 </div>
             )}
 
-            {/* Payment summary: material total, labor, total amount, paid, and balance */}
+            {/* WBS 1.1.5 - Payment summary: material total, labor, total amount, paid, and balance */}
             <dl className="ts-payment">
                 <div className="ts-payment-row">
                     <dt>Material total</dt>
@@ -148,7 +158,7 @@ export default function TsOrderDetails({
                 </div>
             </dl>
 
-            {/* Payment history: list of individual payments with date and amount */}
+            {/* WBS 1.1.4 - Payment history: list of individual payments with date and amount */}
             {order.payments && order.payments.length > 0 && (
                 <div className="ts-pay-history">
                     <p className="ts-pay-history-title">Payment history</p>
@@ -163,7 +173,7 @@ export default function TsOrderDetails({
                 </div>
             )}
 
-            {/* Installation date input for ready and completed orders */}
+            {/* WBS 1.1.3 - Installation date input for ready and completed orders */}
             {canSetInstall && (
                 <div className="ts-labor-box">
                     <div className="ts-labor-header">
@@ -186,7 +196,7 @@ export default function TsOrderDetails({
                 </div>
             )}
 
-            {/* Payment amount form for recording a new payment */}
+            {/* WBS 1.1.4 - Payment amount form for recording a new payment */}
             {showPayForm && (
                 <form className="ts-pay-form" onSubmit={onRecordPayment}>
                     <label htmlFor="paymentAmount">Amount received (₱)</label>
@@ -201,7 +211,7 @@ export default function TsOrderDetails({
                 </form>
             )}
 
-            {/* WBS Confirmation and error message banner */}
+            {/* WBS 1.1.2 / 1.1.3 - Confirmation and error message banner */}
             {msg.text && (
                 <div style={{
                     padding: '12px 16px',
@@ -217,7 +227,7 @@ export default function TsOrderDetails({
                 </div>
             )}
 
-            {/* Approve, advance status, and record payment action buttons */}
+            {/* WBS 1.1.3 - Approve, advance status, and record payment action buttons */}
             <div className="ts-actions">
                 {isForApproval && (
                     <>
@@ -243,4 +253,3 @@ export default function TsOrderDetails({
         </div>
     )
 }
-
