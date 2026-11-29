@@ -3,6 +3,7 @@ import OwnerLayout    from '../../components/OwnerLayout'
 import SrFilterForm   from '../../components/financial-report/SrFilterForm'
 import SrSummaryCards from '../../components/financial-report/SrSummaryCards'
 import SrBarChart     from '../../components/financial-report/SrBarChart'
+import SrOrdersTable  from '../../components/financial-report/SrOrdersTable'
 import '../../styles/salesReport.css'
 
 // Generic fetch helper for the sales report API
