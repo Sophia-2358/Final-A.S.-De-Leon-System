@@ -2,6 +2,7 @@ import { useState } from 'react'
 import OwnerLayout    from '../../components/OwnerLayout'
 import SrFilterForm   from '../../components/financial-report/SrFilterForm'
 import SrSummaryCards from '../../components/financial-report/SrSummaryCards'
+import SrBarChart     from '../../components/financial-report/SrBarChart'
 import '../../styles/salesReport.css'
 
 // Generic fetch helper for the sales report API
@@ -63,14 +64,18 @@ export default function SalesReport() {
                         <h1>Sales report</h1>
                         <p>Built from recorded customer orders</p>
                     </div>
-                    {/* Summary cards: total sales, order count, average order value */}
-                <SrSummaryCards summary={result?.summary ?? null} />
 
                     {/* Date range and product filter form */}
                 <SrFilterForm
                     form={form} msg={msg} loading={loading}
                     onChange={handleChange} onSubmit={handleSubmit}
                 />
+                {/* Summary cards: total sales, order count, average order value */}
+                <SrSummaryCards summary={result?.summary ?? null} />
+
+                <div className="sr-detail"></div>
+                {/*Monthly sales bar chart */}
+                <SrBarChart monthly={result?.monthly ?? []} />
            
                 </div>
             </div>
