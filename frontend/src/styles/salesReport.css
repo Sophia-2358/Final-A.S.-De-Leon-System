@@ -63,3 +63,8 @@ Bar chart with Y-axis, gridlines, and tooltip   */
 @media (min-width: 1001px) { .sr-page .sr-chart-card { grid-column: span 5; } .sr-page .sr-list-card { grid-column: span 7; } }
 @media (max-width: 600px)  { .sr-page .sr-summary { grid-template-columns: 1fr; } }
 @media (max-width: 900px)  { .sr-page { padding: 15px; } .sr-page .sr-header { flex-direction: column; } }
+
+/* ── Print layout ────────────────────────────────────────────
+  Hide filter and buttons when printing           */
+@media print { .sr-page .sr-header-btns, .sr-page .sr-form-card { display: none; } .sr-page { padding: 0; } }
+

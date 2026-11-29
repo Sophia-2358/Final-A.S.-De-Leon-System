@@ -83,7 +83,7 @@ export default function SalesReport() {
             columnStyles: { 3: { halign: 'right' } }
         })
 
-     return (
+return (
         <OwnerLayout active="sales-reports">
             <div className="sr-page">
                 <div className="sr-header">
@@ -91,16 +91,30 @@ export default function SalesReport() {
                         <h1>Sales report</h1>
                         <p>Built from recorded customer orders</p>
                     </div>
+                    {/*Print and PDF download buttons */}
+                    <div className="sr-header-btns no-print">
+                        <button onClick={() => window.print()} disabled={!result}>
+                            Print
+                        </button>
+                        <button
+                            onClick={handleDownloadPDF}
+                            disabled={!result}
+                            style={{ background: '#2530c0', color: '#fff', border: 'none', fontWeight: 'bold' }}
+                        >
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
 
                     {/* Date range and product filter form */}
                 <SrFilterForm
                     form={form} msg={msg} loading={loading}
                     onChange={handleChange} onSubmit={handleSubmit}
-                />
+                    />
                 {/* Summary cards: total sales, order count, average order value */}
                 <SrSummaryCards summary={result?.summary ?? null} />
 
-                <div className="sr-detail"></div>
+                <div className="sr-detail">
                 {/*Monthly sales bar chart */}
                 <SrBarChart monthly={result?.monthly ?? []} />
                 {/* WBS 1.2.4 - Order list table with totals footer */}
