@@ -15,6 +15,14 @@ export const generateReport = async (date_from, date_to, product) => {
     const avg_order   = order_count > 0 ? total_sales / order_count : 0;
     };
 
+     //Accumulate totals and counts per calendar month
+    const byMonth = {};
+    for (const o of orders) {
+        if (!byMonth[o.month_key]) byMonth[o.month_key] = { month: o.month_key, total: 0, count: 0 };
+        byMonth[o.month_key].total += Number(o.total_amount);
+        byMonth[o.month_key].count += 1;
+    }
+
     return {
         // Return the computed summary metrics
         summary: {
@@ -22,6 +30,8 @@ export const generateReport = async (date_from, date_to, product) => {
             order_count,
             avg_order:    parseFloat(avg_order.toFixed(2))
         },
-
+        //Return months sorted chronologically for the bar chart
+        monthly: Object.values(byMonth).sort((a, b) => a.month.localeCompare(b.month)),
     };
+
 
