@@ -16,6 +16,7 @@ import OwnerAttendance from './pages/owner/Attendance'
 import EmployeePayroll from './pages/owner/EmployeePayroll'
 import TransactionStatus  from './pages/owner/TransactionStatus'
 import SalesReport        from './pages/owner/SalesReport'
+import CustomerOrders     from './pages/owner/CustomerOrders'
 
 export default function App() {
     return (
@@ -37,6 +38,7 @@ export default function App() {
                 {/* Owner Portal */}
                 <Route path="/owner/scan-attendance"  element={<ScanAttendance />} />
                 <Route path="/owner/attendance"       element={<OwnerAttendance />} />
+                <Route path="/owner/customer-orders"     element={<CustomerOrders />} />
                 <Route path="/owner/transaction-status"  element={<TransactionStatus />} />
                 <Route path="/owner/sales-reports"       element={<SalesReport />} />
                 <Route path="/owner/employee-payroll" element={<EmployeePayroll />} />
