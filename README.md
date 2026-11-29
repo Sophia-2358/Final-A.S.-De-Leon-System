@@ -66,7 +66,7 @@ npm install
 npm run dev
 ```
 
-**Terminal 3 - frontend:**
+**Terminal 3 - frontend naman if hindi sa backend need ng .env na file TT_TT HUHUHU AYAW KO NA:**
 ```powershell
 copy "C:\Users\user_folder\Documents\folder_name\backend\.env" "C:\Users\folder\Documents\folder_ng_nag-clone\backend\.env"
 or 
