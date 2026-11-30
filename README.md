@@ -19,7 +19,7 @@ git clone <repo-url> (name_ng_new_folder_mo_for_cloning) no previous na names ng
 ### 1. Import the database
 
 ```bash
-mysql -u root -p < database/schema.sql
+mysql -u root -p < database/schema.sql (use if wala pang database/schema.sql na file sa iyong device)
 ```
 
 This creates the `asdeleon` database with all tables and demo data.  
