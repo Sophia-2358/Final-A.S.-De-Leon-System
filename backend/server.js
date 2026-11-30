@@ -1,8 +1,23 @@
 import 'dotenv/config';
-import express  from 'express';
-import cors     from 'cors';
-import session  from 'express-session';
-import pool     from './db.js';
+import express         from 'express';
+import cors            from 'cors';
+import session         from 'express-session';
+import MySQLStoreFactory from 'express-mysql-session';
+import pool            from './db.js';
+
+const MySQLStore   = MySQLStoreFactory(session);
+const sessionStore = new MySQLStore({
+    expiration:          1000 * 60 * 60 * 2,  // 2 hours, matches cookie maxAge
+    createDatabaseTable: true,
+    schema: {
+        tableName:            'sessions',
+        columnNames: {
+            session_id: 'session_id',
+            expires:    'expires',
+            data:       'data'
+        }
+    }
+}, pool);
 
 import authRoutes            from './routes/authRoutes.js';
 import employeeRoutes        from './routes/employeeRoutes.js';
@@ -24,6 +39,7 @@ app.use(session({
     secret:            process.env.SESSION_SECRET,
     resave:            false,
     saveUninitialized: false,
+    store:             sessionStore,
     cookie: {
         httpOnly: true,
         secure:   false,
