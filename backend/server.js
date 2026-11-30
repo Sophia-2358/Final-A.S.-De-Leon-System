@@ -1,13 +1,32 @@
 import 'dotenv/config';
-import express  from 'express';
-import cors     from 'cors';
-import session  from 'express-session';
-import pool     from './db.js';
+import express         from 'express';
+import cors            from 'cors';
+import session         from 'express-session';
+import MySQLStoreFactory from 'express-mysql-session';
+import pool            from './db.js';
 
-import authRoutes       from './routes/authRoutes.js';
-import employeeRoutes   from './routes/employeeRoutes.js';
-import attendanceRoutes from './routes/attendanceRoutes.js';
-import payrollRoutes    from './routes/payrollRoutes.js';
+const MySQLStore   = MySQLStoreFactory(session);
+const sessionStore = new MySQLStore({
+    expiration:          1000 * 60 * 60 * 2,  // 2 hours, matches cookie maxAge
+    createDatabaseTable: true,
+    schema: {
+        tableName:            'sessions',
+        columnNames: {
+            session_id: 'session_id',
+            expires:    'expires',
+            data:       'data'
+        }
+    }
+}, pool);
+
+import authRoutes            from './routes/authRoutes.js';
+import employeeRoutes        from './routes/employeeRoutes.js';
+import attendanceRoutes      from './routes/attendanceRoutes.js';
+import payrollRoutes         from './routes/payrollRoutes.js';
+import attendanceScanRoutes  from './routes/attendanceScanRoutes.js';
+import payrollRecordRoutes   from './routes/payrollRecordRoutes.js';
+import orderRoutes           from './routes/orderRoutes.js';
+import salesReportRoutes     from './routes/salesReportRoutes.js';
 
 const app = express();
 
@@ -20,6 +39,7 @@ app.use(session({
     secret:            process.env.SESSION_SECRET,
     resave:            false,
     saveUninitialized: false,
+    store:             sessionStore,
     cookie: {
         httpOnly: true,
         secure:   false,
@@ -31,10 +51,14 @@ app.use(session({
 // ==========================================
 // ROUTES
 // ==========================================
-app.use('/api/auth',       authRoutes);
-app.use('/api/employee',   employeeRoutes);
-app.use('/api/attendance', attendanceRoutes);
-app.use('/api/payroll',    payrollRoutes);
+app.use('/api/auth',            authRoutes);
+app.use('/api/employee',        employeeRoutes);
+app.use('/api/attendance',      attendanceRoutes);
+app.use('/api/payroll',         payrollRoutes);
+app.use('/api/attendance-scan', attendanceScanRoutes);
+app.use('/api/payroll-records', payrollRecordRoutes);
+app.use('/api/orders',          orderRoutes);
+app.use('/api/sales-report',    salesReportRoutes);
 
 // ==========================================
 // DATABASE TEST

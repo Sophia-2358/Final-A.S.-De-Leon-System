@@ -5,7 +5,8 @@ import logo   from '../assets/logo.png'
 import heroBg from '../assets/Fabrication.jpg'
 
 const ROLE_REDIRECTS = {
-    employee: '/employee/qr'
+    employee: '/employee/qr',
+    owner:    '/owner/customer-orders'
 }
 
 export default function Login() {
