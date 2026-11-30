@@ -10,7 +10,7 @@ export const fetchAll = async () => {
             COALESCE(o.customer_name, u.full_name) AS customer_name
          FROM orders o
          LEFT JOIN users u ON u.id = o.customer_id
-         ORDER BY o.created_at ASC, o.id ASC`
+         ORDER BY o.created_at DESC, o.id DESC`
     );
     return rows;
 };
