@@ -104,3 +104,11 @@ Open **http://localhost:#####** in your browser.
 │   └── schema.sql
 └── .gitignore
 ```
+
+## How-to's in POSTMAN:
+```
+Steps:
+1. Use POST to log in (this is needed because of session cookie)
+2. Use GET
+3. Use to be continue
+```
