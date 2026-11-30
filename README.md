@@ -108,29 +108,33 @@ Open **http://localhost:#####** in your browser.
 ## How-to's in POSTMAN (CRUD method for employee only):
 ```
 Steps:
-1. Use POST to log in (this is needed because of session cookie)
-- POST http://localhost:5000/api/auth/login
-      - BODY
-            {
-              "identifier": "username",
-              "password": "password"
-            }
+1. I-login as owner, naurt employee
+
+POST http://localhost:5000/api/auth/login
+Body:
+      {
+            "identifier": "<username>",
+            "password": "<owner password>"
+      }
+
 2. CRUD ng Employee
 
-Get all	GET	      http://localhost:5000/api/employee
-Get Jane	GET	      http://localhost:5000/api/employee/1
-Get Juan    GET         ''''''''''''''''''''''''''''''''''/2
+Get all	GET	      http://localhost:5000/api/employee (no body needed)
+Get Jane	GET	      http://localhost:5000/api/employee/1 (no body needed)
+Get Juan    GET         ''''''''''''''''''''''''''''''''''/2 (no body needed)
 Create	POST      	http://localhost:5000/api/employee
             {
-              "full_name": "Juan dela Cruz",
-              "username": "juan.delacruz",
-              "employee_code": "ADL-0003",
-              "position": "Fabricator",
-              "password": "password123"
+                "full_name": "Jane Dela Cruz",
+                "username": "jane.delacruz",
+                "employee_code": "ADL-0001",
+                "position": "Welder",
+                "email": null,
+                "status": "active"
             }
+
 
 Update	PUT	      http://localhost:5000/api/employee/1
 Delete	DELETE	http://localhost:5000/api/employee/1
 
-3. Use... wait to be continueeeeeeeeee WAHHHHHHHHHHHHHHHHH
+Reminder! POST/PUT body needed... naka-raw at JSON(derulo) or JSON(nion rings)
 ```
