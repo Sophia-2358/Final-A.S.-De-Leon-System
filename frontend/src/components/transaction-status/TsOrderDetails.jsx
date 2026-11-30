@@ -84,15 +84,16 @@ export default function TsOrderDetails({
                     const done    = i < idx
                     const current = i === idx
                     const isLast  = i === STEPS.length - 1
+                    const showCheck = done || (current && isLast && order.status === 'completed')
                     return (
                         <div key={step} className="ts-stepper-item">
                             <div className="ts-stepper-line-wrap">
-                                <div className={`ts-stepper-circle ${done ? 'done' : current ? 'current' : ''}`}>
-                                    {done ? '✓' : i + 1}
+                                <div className={`ts-stepper-circle ${(done || showCheck) ? 'done' : current ? 'current' : ''}`}>
+                                    {showCheck ? '✓' : i + 1}
                                 </div>
                                 {!isLast && <div className={`ts-stepper-track ${done ? 'done' : ''}`} />}
                             </div>
-                            <span className={`ts-stepper-label ${done ? 'done' : current ? 'current' : ''}`}>
+                            <span className={`ts-stepper-label ${(done || showCheck) ? 'done' : current ? 'current' : ''}`}>
                                 {STEP_LABELS[step]}
                             </span>
                         </div>
