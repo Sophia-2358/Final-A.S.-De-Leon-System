@@ -336,6 +336,25 @@
 .badge-absent { background: #fce4e2; color: #8d1d18; }
 .badge-muted  { background: #e6e9ef; color: #55607a; }
 
+/* ---------- Salary table ---------- */
+.salary-week-label {
+    font-size: 13px;
+    color: #44506b;
+    margin: 4px 0 12px;
+    font-weight: 600;
+}
+
+.salary-table tfoot td {
+    border-top: 2px solid #c5cce0;
+    background: #f5f7fc;
+}
+
+.salary-deduct { color: #8d1d18; }
+
+.salary-net { color: #1d5e33; font-weight: 600; }
+
+.salary-total-row td { font-size: 13px; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
     .layout-portal { padding: 12px; }

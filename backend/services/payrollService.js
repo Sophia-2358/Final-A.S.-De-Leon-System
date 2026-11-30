@@ -6,7 +6,7 @@ import * as userModel    from '../models/User.js';
 // Uses rates from the settings table — no hardcoded values
 // ==========================================
 const computePayroll = (row, settings, totalWorkingDays) => {
-    const dailyRate        = parseFloat(settings.absent_rate_per_day ?? 500);
+    const dailyRate        = parseFloat(settings.absent_rate_per_day ?? 400);
     const lateRatePerHr    = parseFloat(settings.late_rate_per_hour  ?? 50);
     const daysPresent      = Number(row.days_present);
     const totalLateMinutes = Number(row.total_late_minutes);
@@ -14,7 +14,8 @@ const computePayroll = (row, settings, totalWorkingDays) => {
     const daysAbsent       = totalWorkingDays - daysPresent;
     const grossPay         = daysPresent * dailyRate;
     const absenceDeduction = daysAbsent  * dailyRate;
-    const lateDeduction    = (totalLateMinutes / 60) * lateRatePerHr;
+    // Flat ₱50 deduction if late by more than 30 minutes; 30 min or less = no deduction
+    const lateDeduction    = totalLateMinutes > 30 ? lateRatePerHr : 0;
     const netPay           = grossPay - absenceDeduction - lateDeduction - totalErrorDeduct;
 
     return {

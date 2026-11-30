@@ -71,7 +71,7 @@ CREATE TABLE `settings` (
 --
 
 INSERT INTO `settings` (`setting_key`, `setting_value`) VALUES
-('absent_rate_per_day', '430.00'),
+('absent_rate_per_day', '400.00'),
 ('break_minutes', '60'),
 ('late_rate_per_hour', '50.00'),
 ('work_start', '08:00:00');
