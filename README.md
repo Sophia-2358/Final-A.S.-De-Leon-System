@@ -1,4 +1,4 @@
-# A.S. De Leon Glass and Aluminum Fabrication Order Management and Payroll System
+      # A.S. De Leon Glass and Aluminum Fabrication Order Management and Payroll System
 
 Glass and Aluminum Fabrication System for A.S. De Leon.
 
@@ -108,33 +108,41 @@ Open **http://localhost:#####** in your browser.
 ## How-to's in POSTMAN (CRUD method for employee only):
 ```
 Steps:
-1. I-login as owner, naurt employee
-
-POST http://localhost:5000/api/auth/login
-Body:
-      {
-            "identifier": "<username>",
-            "password": "<owner password>"
-      }
-
-2. CRUD ng Employee
-
-Get all	GET	      http://localhost:5000/api/employee (no body needed)
-Get Jane	GET	      http://localhost:5000/api/employee/1 (no body needed)
-Get Juan    GET         ''''''''''''''''''''''''''''''''''/2 (no body needed)
-Create	POST      	http://localhost:5000/api/employee
-            {
-                "full_name": "Jane Dela Cruz",
-                "username": "jane.delacruz",
-                "employee_code": "ADL-0001",
-                "position": "Welder",
-                "email": null,
-                "status": "active"
-            }
+1. Login as owner POST http://localhost:5000/api/auth/login
 
 
-Update	PUT	      http://localhost:5000/api/employee/1
-Delete	DELETE	http://localhost:5000/api/employee/1
+{
+    "identifier": "<username>",
+    "password": "<owner password>"
+}
+2. Get All GET http://localhost:5000/api/employee — no body
+
+3. Get Jane GET http://localhost:5000/api/employee/1 — no body
+
+4. Get Juan GET http://localhost:5000/api/employee/2 — no body
+
+5. Create - password lang, walang status POST http://localhost:5000/api/employee
+
+
+{
+    "full_name": "Juan dela Cruz",
+    "username": "juan.delacruz",
+    "employee_code": "ADL-0003",
+    "position": "Fabricator",
+    "password": "password123"
+}
+6. Update - status required, walang password PUT http://localhost:5000/api/employee/1
+
+
+{
+    "full_name": "Jane Dela Cruz",
+    "username": "jane.delacruz",
+    "employee_code": "ADL-0001",
+    "position": "Welder",
+    "email": null,
+    "status": "active"
+}
+7. Delete DELETE http://localhost:5000/api/employee/1 — no body
 
 Reminder! POST/PUT body needed... naka-raw at JSON(derulo) or JSON(nion rings)
 ```
