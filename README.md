@@ -5,7 +5,7 @@ Glass and Aluminum Fabrication System for A.S. De Leon.
 ## Requirements
 
 - Node.js 18+
-- MySQL 8 / MariaDB 10.4+
+- MySQL 8 
 - A Gmail account with an **App Password** (required for Sign up OTP)
 
 ## Setup
@@ -24,8 +24,8 @@ mysql -u root -p < database/schema.sql
 
 This creates the `asdeleon` database with all tables and demo data.  
 Demo employee credentials:
-- Username: `jane.doe` — Password: `****123GO!` (has PIN set)
-- Username: `juan.delacruz` — Password: `**********Juan_na_mahal_na_mahal_ka`
+- Username: `jane.doe` — Password: `**********` (has PIN set)
+- Username: `juan.delacruz` — Password: `***************************mahal_ka`
 
 ### 2. Configure the backend
 
