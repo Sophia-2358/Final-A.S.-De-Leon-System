@@ -105,16 +105,32 @@ Open **http://localhost:#####** in your browser.
 └── .gitignore
 ```
 
-## How-to's in POSTMAN:
+## How-to's in POSTMAN (CRUD method for employee only):
 ```
 Steps:
 1. Use POST to log in (this is needed because of session cookie)
 - POST http://localhost:5000/api/auth/login
-- BODY
-      {
-      "username": "owner",
-      "password": "your_password_here"
-      }
-2. Use GET
-3. Use 
+      - BODY
+            {
+              "identifier": "username",
+              "password": "password"
+            }
+2. CRUD ng Employee
+
+Get all	GET	      http://localhost:5000/api/employee
+Get Jane	GET	      http://localhost:5000/api/employee/1
+Get Juan    GET         ''''''''''''''''''''''''''''''''''/2
+Create	POST      	http://localhost:5000/api/employee
+            {
+              "full_name": "Juan dela Cruz",
+              "username": "juan.delacruz",
+              "employee_code": "ADL-0003",
+              "position": "Fabricator",
+              "password": "password123"
+            }
+
+Update	PUT	      http://localhost:5000/api/employee/1
+Delete	DELETE	http://localhost:5000/api/employee/1
+
+3. Use... wait to be continueeeeeeeeee WAHHHHHHHHHHHHHHHHH
 ```
