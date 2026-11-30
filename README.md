@@ -109,6 +109,12 @@ Open **http://localhost:#####** in your browser.
 ```
 Steps:
 1. Use POST to log in (this is needed because of session cookie)
+- POST http://localhost:5000/api/auth/login
+- BODY
+      {
+      "username": "owner",
+      "password": "your_password_here"
+      }
 2. Use GET
-3. Use to be continue
+3. Use 
 ```
